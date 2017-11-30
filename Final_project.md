@@ -10,7 +10,34 @@
 
 # สรุป APIs ที่ใช้งาน ประกอบไปด้วย
 
-- Facebook Login API
+## - Facebook Login API
+
+ใช้ในการ Login ด้วย Facebook และดึงข้อมูลผู้ใช้
+
+`
+private void InitializeFacebook () {
+        mCallbackManager = CallbackManager.Factory.create();
+        loginButton = findViewById(R.id.login_button);
+        loginButton.setReadPermissions("email", "public_profile");
+        loginButton.registerCallback(mCallbackManager, new FacebookCallback<LoginResult>() {
+            @Override
+            public void onSuccess(LoginResult loginResult) {
+                Log.d(TAG, "facebook:onSuccess:" + loginResult);
+                Toast.makeText(MainActivity.this, "Login Success", Toast.LENGTH_LONG).show();
+                IncommingRequest();
+                handleFacebookAccessToken(loginResult.getAccessToken());
+            }
+            @Override
+            public void onCancel() {
+                Log.d(TAG, "facebook:onCancel");
+            }
+            @Override
+            public void onError(FacebookException error) {
+                Log.d(TAG, "facebook:onError", error);
+            }
+        });
+    }
+`
 
 - Firebase Authentication
 
