@@ -116,6 +116,97 @@ FirebaseDatabase database = FirebaseDatabase.getInstance();
 
 ```
 
+# UI Test
+
+```
+@Rule
+    public ActivityTestRule<MainActivity> mActivityTestRule = new ActivityTestRule<>(MainActivity.class);
+
+    @Test
+    public void mainActivityTest2() {
+        // Added a sleep statement to match the app's execution delay.
+        // The recommended way to handle such scenarios is to use Espresso idling resources:
+        // https://google.github.io/android-testing-support-library/docs/espresso/idling-resource/index.html
+        try {
+            Thread.sleep(60000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        ViewInteraction loginButton = onView(
+                allOf(withId(R.id.login_button), withText("Continue with Facebook"),
+                        childAtPosition(
+                                childAtPosition(
+                                        withId(android.R.id.content),
+                                        0),
+                                0),
+                        isDisplayed()));
+        loginButton.perform(click());
+
+        // Added a sleep statement to match the app's execution delay.
+        // The recommended way to handle such scenarios is to use Espresso idling resources:
+        // https://google.github.io/android-testing-support-library/docs/espresso/idling-resource/index.html
+        try {
+            Thread.sleep(3592301);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        ViewInteraction appCompatEditText = onView(
+                allOf(withId(R.id.etInviteEmal),
+                        childAtPosition(
+                                allOf(withId(R.id.linearLayout),
+                                        childAtPosition(
+                                                withClassName(is("android.support.constraint.ConstraintLayout")),
+                                                3)),
+                                0),
+                        isDisplayed()));
+        appCompatEditText.perform(replaceText("pongmile@hotmail.com"), closeSoftKeyboard());
+
+        ViewInteraction appCompatButton = onView(
+                allOf(withId(R.id.buInvite), withText("Invite"),
+                        childAtPosition(
+                                allOf(withId(R.id.linearLayout),
+                                        childAtPosition(
+                                                withClassName(is("android.support.constraint.ConstraintLayout")),
+                                                3)),
+                                1),
+                        isDisplayed()));
+        appCompatButton.perform(click());
+
+        ViewInteraction appCompatButton2 = onView(
+                allOf(withId(R.id.bu1), withText(" "),
+                        childAtPosition(
+                                childAtPosition(
+                                        withId(R.id.tableLayout),
+                                        0),
+                                0),
+                        isDisplayed()));
+        appCompatButton2.perform(click());
+
+        ViewInteraction appCompatButton3 = onView(
+                allOf(withId(R.id.bu3), withText(" "),
+                        childAtPosition(
+                                childAtPosition(
+                                        withId(R.id.tableLayout),
+                                        0),
+                                2),
+                        isDisplayed()));
+        appCompatButton3.perform(click());
+
+        ViewInteraction appCompatButton4 = onView(
+                allOf(withId(R.id.bu8), withText(" "),
+                        childAtPosition(
+                                childAtPosition(
+                                        withId(R.id.tableLayout),
+                                        2),
+                                1),
+                        isDisplayed()));
+        appCompatButton4.perform(click());
+
+    }
+```
+
 # Link ของ VDO สำหรับการนำเสนอผลงาน
 
 # Link ของไฟล์ APK
