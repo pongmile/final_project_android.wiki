@@ -118,7 +118,7 @@ FirebaseDatabase database = FirebaseDatabase.getInstance();
 
 # UI Test
 
-## ขั้นตอนการ login
+## ขั้นตอนการ login 
 
 ```
 @Rule
@@ -150,7 +150,7 @@ FirebaseDatabase database = FirebaseDatabase.getInstance();
 ```
 
 
-## ขั้นตอนการ Invite
+## ขั้นตอนการ Invite เมื่อมีการป้อน Email เข้ามาและมีการรับ Invite
 ```
         ViewInteraction appCompatEditText = onView(
                 allOf(withId(R.id.etInviteEmal),
