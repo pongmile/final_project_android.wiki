@@ -118,15 +118,14 @@ FirebaseDatabase database = FirebaseDatabase.getInstance();
 
 # UI Test
 
+## ขั้นตอนการ login
+
 ```
 @Rule
     public ActivityTestRule<MainActivity> mActivityTestRule = new ActivityTestRule<>(MainActivity.class);
 
     @Test
     public void mainActivityTest2() {
-        // Added a sleep statement to match the app's execution delay.
-        // The recommended way to handle such scenarios is to use Espresso idling resources:
-        // https://google.github.io/android-testing-support-library/docs/espresso/idling-resource/index.html
         try {
             Thread.sleep(60000);
         } catch (InterruptedException e) {
@@ -143,15 +142,16 @@ FirebaseDatabase database = FirebaseDatabase.getInstance();
                         isDisplayed()));
         loginButton.perform(click());
 
-        // Added a sleep statement to match the app's execution delay.
-        // The recommended way to handle such scenarios is to use Espresso idling resources:
-        // https://google.github.io/android-testing-support-library/docs/espresso/idling-resource/index.html
         try {
             Thread.sleep(3592301);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+```
 
+
+## ขั้นตอนการ Invite
+```
         ViewInteraction appCompatEditText = onView(
                 allOf(withId(R.id.etInviteEmal),
                         childAtPosition(
@@ -174,6 +174,11 @@ FirebaseDatabase database = FirebaseDatabase.getInstance();
                         isDisplayed()));
         appCompatButton.perform(click());
 
+```
+
+
+## ขั้นตอนการเกม
+```
         ViewInteraction appCompatButton2 = onView(
                 allOf(withId(R.id.bu1), withText(" "),
                         childAtPosition(
